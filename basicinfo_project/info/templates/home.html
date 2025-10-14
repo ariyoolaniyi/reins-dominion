@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Basic Info</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; }
+        form { margin-bottom: 20px; }
+        input, button { padding: 5px; margin: 5px; }
+        table { border-collapse: collapse; width: 50%; }
+        th, td { border: 1px solid #ccc; padding: 8px; }
+    </style>
+</head>
+<body>
+    <h1>Basic Info Form</h1>
+    <form method="post">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit">Add Info</button>
+    </form>
+
+    <h2>Saved Records</h2>
+    <table>
+        <tr><th>Name</th><th>Occupation</th><th>Age</th></tr>
+        {% for info in infos %}
+        <tr>
+            <td>{{ info.name }}</td>
+            <td>{{ info.occupation }}</td>
+            <td>{{ info.age }}</td>
+        </tr>
+        {% empty %}
+        <tr><td colspan="3">No data yet.</td></tr>
+        {% endfor %}
+    </table>
+</body>
+</html>
